@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-label="Animated database lifecycle pipeline">
+  <defs>
+    <linearGradient id="pipeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f1f"/>
+      <stop offset="100%" stop-color="#13122b"/>
+    </linearGradient>
+    <linearGradient id="connA" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="connB" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="connC" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="connD" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <filter id="nodeGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="pipeClip">
+      <rect width="1200" height="310" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .title { font-family: 'Segoe UI', 'Inter', system-ui, sans-serif; font-weight: 700; }
+    .sub { font-family: 'Cascadia Code', 'Fira Code', ui-monospace, monospace; }
+    .dashFlow { stroke-dasharray: 8 6; animation: dash 1.2s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -28; } }
+    .bob1 { animation: bob 4.2s ease-in-out infinite; }
+    .bob2 { animation: bob 4.6s ease-in-out infinite 0.5s; }
+    .bob3 { animation: bob 4.4s ease-in-out infinite 1s; }
+    .bob4 { animation: bob 4.8s ease-in-out infinite 1.4s; }
+    @keyframes bob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    .pulse { animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+  </style>
+
+  <g clip-path="url(#pipeClip)">
+    <rect width="1200" height="310" fill="url(#pipeBg)"/>
+
+    <!-- Header bar -->
+    <text x="32" y="38" class="sub" font-size="13" font-weight="600" fill="#94a3b8" letter-spacing="1.5">END-TO-END RELATIONAL DATA PIPELINE</text>
+    <circle cx="1142" cy="33" r="4.5" fill="#34d399" class="pulse"/>
+    <text x="1080" y="37" class="sub" font-size="11.5" fill="#6ee7b7">LIVE FLOW</text>
+
+    <!-- Connector Paths (visible dashed tracks) -->
+    <path id="p1" d="M 220 105 C 265 105, 265 155, 310 155" fill="none" stroke="url(#connA)" stroke-width="2.5" class="dashFlow"/>
+    <path id="p2" d="M 220 215 C 265 215, 265 170, 310 170" fill="none" stroke="url(#connA)" stroke-width="2.5" class="dashFlow"/>
+    <path id="p3" d="M 480 162 C 515 162, 515 162, 550 162" fill="none" stroke="url(#connB)" stroke-width="2.5" class="dashFlow"/>
+    <path id="p4" d="M 635 250 C 635 225, 635 218, 635 208" fill="none" stroke="#f472b6" stroke-width="2.2" class="dashFlow"/>
+    <path id="p5" d="M 720 162 C 755 162, 755 162, 790 162" fill="none" stroke="url(#connC)" stroke-width="2.5" class="dashFlow"/>
+    <path id="p6" d="M 960 162 C 990 162, 990 162, 1020 162" fill="none" stroke="url(#connD)" stroke-width="2.5" class="dashFlow"/>
+
+    <!-- Animated glowing data packets along paths -->
+    <circle r="4.5" fill="#38bdf8" filter="url(#nodeGlow)">
+      <animateMotion dur="2.1s" repeatCount="indefinite" path="M 220 105 C 265 105, 265 155, 310 155"/>
+    </circle>
+    <circle r="4.5" fill="#38bdf8" filter="url(#nodeGlow)">
+      <animateMotion dur="2.4s" begin="0.7s" repeatCount="indefinite" path="M 220 215 C 265 215, 265 170, 310 170"/>
+    </circle>
+    <circle r="4.5" fill="#a78bfa" filter="url(#nodeGlow)">
+      <animateMotion dur="1.8s" begin="0.3s" repeatCount="indefinite" path="M 480 162 C 515 162, 515 162, 550 162"/>
+    </circle>
+    <circle r="4" fill="#f472b6" filter="url(#nodeGlow)">
+      <animateMotion dur="1.6s" begin="0.5s" repeatCount="indefinite" path="M 635 250 C 635 225, 635 218, 635 208"/>
+    </circle>
+    <circle r="4.5" fill="#f472b6" filter="url(#nodeGlow)">
+      <animateMotion dur="1.9s" begin="0.6s" repeatCount="indefinite" path="M 720 162 C 755 162, 755 162, 790 162"/>
+    </circle>
+    <circle r="4.5" fill="#34d399" filter="url(#nodeGlow)">
+      <animateMotion dur="1.7s" begin="0.9s" repeatCount="indefinite" path="M 960 162 C 990 162, 990 162, 1020 162"/>
+    </circle>
+
+    <!-- Node: Venues -->
+    <g class="bob1">
+      <rect x="40" y="65" width="180" height="80" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
+      <rect x="40" y="65" width="180" height="6" rx="3" fill="#38bdf8" fill-opacity="0.85"/>
+      <text x="58" y="96" class="title" font-size="16" fill="#f8fafc">Venues</text>
+      <text x="58" y="117" class="sub" font-size="11" fill="#94a3b8">PK venue_id · city</text>
+      <rect x="58" y="124" width="90" height="14" rx="4" fill="#0c4a6e"/>
+      <text x="65" y="135" class="sub" font-size="9.5" fill="#7dd3fc">CHECK cap &gt; 0</text>
+    </g>
+
+    <!-- Node: Organizers -->
+    <g class="bob2">
+      <rect x="40" y="175" width="180" height="80" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
+      <rect x="40" y="175" width="180" height="6" rx="3" fill="#0ea5e9" fill-opacity="0.85"/>
+      <text x="58" y="206" class="title" font-size="16" fill="#f8fafc">Organizers</text>
+      <text x="58" y="227" class="sub" font-size="11" fill="#94a3b8">PK organizer_id</text>
+      <rect x="58" y="234" width="108" height="14" rx="4" fill="#0c4a6e"/>
+      <text x="65" y="245" class="sub" font-size="9.5" fill="#7dd3fc">email · phone_no</text>
+    </g>
+
+    <!-- Node: Events -->
+    <g class="bob3">
+      <rect x="310" y="112" width="170" height="100" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="1.8"/>
+      <rect x="310" y="112" width="170" height="6" rx="3" fill="#a78bfa" fill-opacity="0.9"/>
+      <text x="328" y="145" class="title" font-size="16" fill="#f8fafc">Events</text>
+      <text x="328" y="166" class="sub" font-size="11" fill="#cbd5e1">FK venue, organizer</text>
+      <text x="328" y="182" class="sub" font-size="11" fill="#94a3b8">price · total/avail</text>
+      <rect x="328" y="189" width="112" height="14" rx="4" fill="#2e1065"/>
+      <text x="335" y="200" class="sub" font-size="9.5" fill="#ddd6fe">CHECK 0 ≤ avail ≤ tot</text>
+    </g>
+
+    <!-- Node: Tickets -->
+    <g class="bob4">
+      <rect x="550" y="112" width="170" height="96" rx="12" fill="#0f172a" stroke="#f472b6" stroke-width="1.8"/>
+      <rect x="550" y="112" width="170" height="6" rx="3" fill="#f472b6" fill-opacity="0.9"/>
+      <text x="568" y="144" class="title" font-size="16" fill="#f8fafc">Tickets</text>
+      <text x="568" y="164" class="sub" font-size="11" fill="#cbd5e1">UNIQUE(event, att)</text>
+      <text x="568" y="180" class="sub" font-size="11" fill="#94a3b8">Confirmed | Pending</text>
+      <rect x="568" y="187" width="96" height="14" rx="4" fill="#500724"/>
+      <text x="575" y="198" class="sub" font-size="9.5" fill="#fbcfe8">1 ticket / user</text>
+    </g>
+
+    <!-- Node: Attendees (below Tickets) -->
+    <g>
+      <rect x="550" y="246" width="170" height="46" rx="10" fill="#0f172a" stroke="#f472b6" stroke-opacity="0.8" stroke-width="1.4"/>
+      <text x="568" y="268" class="title" font-size="13.5" fill="#f8fafc">Attendees</text>
+      <text x="568" y="283" class="sub" font-size="10.2" fill="#94a3b8">PK attendee_id · contact</text>
+    </g>
+
+    <!-- Node: Payments -->
+    <g class="bob2">
+      <rect x="790" y="112" width="170" height="100" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
+      <rect x="790" y="112" width="170" height="6" rx="3" fill="#34d399" fill-opacity="0.9"/>
+      <text x="808" y="145" class="title" font-size="16" fill="#f8fafc">Payments</text>
+      <text x="808" y="166" class="sub" font-size="11" fill="#cbd5e1">FK ticket_id</text>
+      <text x="808" y="182" class="sub" font-size="11" fill="#94a3b8">Success | Pending</text>
+      <rect x="808" y="189" width="102" height="14" rx="4" fill="#064e3b"/>
+      <text x="815" y="200" class="sub" font-size="9.5" fill="#a7f3d0">CHECK amt ≥ 0</text>
+    </g>
+
+    <!-- Node: SQL Insights -->
+    <g class="bob1">
+      <rect x="1020" y="112" width="144" height="100" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8"/>
+      <rect x="1020" y="112" width="144" height="6" rx="3" fill="#fbbf24" fill-opacity="0.9"/>
+      <text x="1036" y="145" class="title" font-size="15.5" fill="#f8fafc">Analytics</text>
+      <text x="1036" y="166" class="sub" font-size="10.5" fill="#fde68a">RANK() · SUM()</text>
+      <text x="1036" y="182" class="sub" font-size="10.5" fill="#94a3b8">CASE Demand</text>
+      <rect x="1036" y="189" width="90" height="14" rx="4" fill="#451a03"/>
+      <text x="1043" y="200" class="sub" font-size="9.5" fill="#fcd34d">12 Suites</text>
+    </g>
+
+    <!-- Cardinality tags -->
+    <g class="sub" font-size="10.5" fill="#94a3b8">
+      <text x="242" y="100">1:N</text>
+      <text x="242" y="226">1:N</text>
+      <text x="502" y="152">1:N</text>
+      <text x="644" y="232">1:N</text>
+      <text x="742" y="152">1:N</text>
+      <text x="976" y="152">SQL</text>
+    </g>
+
+    <!-- Border -->
+    <rect x="1" y="1" width="1198" height="308" rx="17" fill="none" stroke="#334155" stroke-opacity="0.7" stroke-width="1.5"/>
+  </g>
+</svg>

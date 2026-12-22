@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" width="1200" height="120" role="img" aria-label="Animated footer wave">
+  <defs>
+    <linearGradient id="waveBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="waveFront" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.82"/>
+      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.82"/>
+    </linearGradient>
+    <clipPath id="footClip">
+      <rect width="1200" height="120" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#footClip)">
+    <rect width="1200" height="120" fill="#070b18"/>
+
+    <!-- Back slow wave -->
+    <path d="M0,55 Q150,25 300,55 T600,55 T900,55 T1200,55 L1200,120 L0,120 Z" fill="url(#waveBg)">
+      <animate attributeName="d" dur="8s" repeatCount="indefinite" values="
+        M0,55 Q150,25 300,55 T600,55 T900,55 T1200,55 L1200,120 L0,120 Z;
+        M0,55 Q150,82 300,55 T600,55 T900,55 T1200,55 L1200,120 L0,120 Z;
+        M0,55 Q150,25 300,55 T600,55 T900,55 T1200,55 L1200,120 L0,120 Z
+      "/>
+    </path>
+
+    <!-- Front vibrant wave -->
+    <path d="M0,74 Q200,98 400,74 T800,74 T1200,74 L1200,120 L0,120 Z" fill="url(#waveFront)">
+      <animate attributeName="d" dur="6s" repeatCount="indefinite" values="
+        M0,74 Q200,98 400,74 T800,74 T1200,74 L1200,120 L0,120 Z;
+        M0,74 Q200,48 400,74 T800,74 T1200,74 L1200,120 L0,120 Z;
+        M0,74 Q200,98 400,74 T800,74 T1200,74 L1200,120 L0,120 Z
+      "/>
+    </path>
+
+    <text x="600" y="96" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700" fill="#070b18" letter-spacing="1.2">
+      CRAFTED WITH SQL PRECISION  •  STAR THIS REPOSITORY IF IT HELPED YOU  ⭐
+    </text>
+  </g>
+</svg>

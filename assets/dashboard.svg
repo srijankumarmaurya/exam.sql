@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-label="Animated SQL revenue analytics dashboard preview">
+  <defs>
+    <linearGradient id="dashBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b18"/>
+      <stop offset="100%" stop-color="#11152c"/>
+    </linearGradient>
+    <linearGradient id="bar1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="bar2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="bar3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="bar4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="bar5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+    <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="dashClip">
+      <rect width="1200" height="430" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .ui { font-family: 'Segoe UI', 'Inter', system-ui, sans-serif; }
+    .mono { font-family: 'Cascadia Code', 'Fira Code', ui-monospace, monospace; }
+    .drawLine {
+      stroke-dasharray: 520;
+      stroke-dashoffset: 520;
+      animation: draw 3s ease-out forwards;
+    }
+    @keyframes draw {
+      to { stroke-dashoffset: 0; }
+    }
+    .pulse { animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    .shimmer { animation: shimmer 3.2s linear infinite; }
+    @keyframes shimmer { 0% { opacity: 0.85; } 50% { opacity: 1; } 100% { opacity: 0.85; } }
+  </style>
+
+  <g clip-path="url(#dashClip)">
+    <rect width="1200" height="430" fill="url(#dashBg)"/>
+
+    <!-- Window chrome bar -->
+    <rect x="0" y="0" width="1200" height="44" fill="#0f172a"/>
+    <line x1="0" y1="44" x2="1200" y2="44" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="26" cy="22" r="6" fill="#ff5f57"/>
+    <circle cx="48" cy="22" r="6" fill="#febc2e"/>
+    <circle cx="70" cy="22" r="6" fill="#28c840"/>
+    <text x="98" y="26" class="mono" font-size="12.5" fill="#cbd5e1">mysql&gt; event_management — revenue_analytics_dashboard.sql</text>
+    <circle cx="1095" cy="22" r="4" fill="#34d399" class="pulse"/>
+    <text x="1108" y="26" class="mono" font-size="11" fill="#6ee7b7">VERIFIED</text>
+
+    <!-- KPI Cards Row -->
+    <g transform="translate(28, 62)">
+      <!-- KPI 1 -->
+      <rect x="0" y="0" width="272" height="76" rx="12" fill="#111c33" stroke="#38bdf8" stroke-opacity="0.35"/>
+      <text x="18" y="25" class="mono" font-size="11" fill="#7dd3fc" letter-spacing="1">TOTAL REVENUE (SUCCESS)</text>
+      <text x="18" y="57" class="ui" font-size="27" font-weight="800" fill="#f8fafc">₹6,650.00</text>
+      <text x="196" y="54" class="mono" font-size="11" fill="#34d399">6 paid</text>
+
+      <!-- KPI 2 -->
+      <rect x="290" y="0" width="272" height="76" rx="12" fill="#111c33" stroke="#a78bfa" stroke-opacity="0.35"/>
+      <text x="308" y="25" class="mono" font-size="11" fill="#c4b5fd" letter-spacing="1">AVG TICKET PRICE</text>
+      <text x="308" y="57" class="ui" font-size="27" font-weight="800" fill="#f8fafc">₹1,045.00</text>
+      <text x="480" y="54" class="mono" font-size="10.5" fill="#cbd5e1">₹300–₹2k</text>
+
+      <!-- KPI 3 -->
+      <rect x="580" y="0" width="272" height="76" rx="12" fill="#111c33" stroke="#34d399" stroke-opacity="0.35"/>
+      <text x="598" y="25" class="mono" font-size="11" fill="#6ee7b7" letter-spacing="1">TICKET CONVERSION</text>
+      <text x="598" y="57" class="ui" font-size="27" font-weight="800" fill="#f8fafc">6 / 10</text>
+      <text x="720" y="54" class="mono" font-size="10.5" fill="#94a3b8">3 pend · 1 canc</text>
+
+      <!-- KPI 4 -->
+      <rect x="870" y="0" width="274" height="76" rx="12" fill="#111c33" stroke="#f472b6" stroke-opacity="0.35"/>
+      <text x="888" y="25" class="mono" font-size="11" fill="#f9a8d4" letter-spacing="1">TOTAL VENUE CAPACITY</text>
+      <text x="888" y="57" class="ui" font-size="27" font-weight="800" fill="#f8fafc">8,250</text>
+      <text x="1010" y="54" class="mono" font-size="10.5" fill="#94a3b8">10 cities</text>
+    </g>
+
+    <!-- Left Panel: Top 5 Revenue-Generating Events -->
+    <g transform="translate(28, 158)">
+      <rect x="0" y="0" width="625" height="244" rx="14" fill="#0d1527" stroke="#1e293b" stroke-width="1.2"/>
+      <text x="22" y="30" class="ui" font-size="15.5" font-weight="700" fill="#f8fafc">🏆 Top 5 Revenue-Generating Events</text>
+      <text x="462" y="29" class="mono" font-size="11" fill="#64748b">RANK() · LIMIT 5</text>
+
+      <!-- Row 1: Tech Conference 2000 (100% = 340px) -->
+      <text x="22" y="68" class="ui" font-size="13" fill="#e2e8f0" font-weight="600">#1  Tech Conference</text>
+      <rect x="200" y="53" width="330" height="20" rx="6" fill="#1e293b"/>
+      <rect x="200" y="53" width="330" height="20" rx="6" fill="url(#bar1)" class="shimmer">
+        <animate attributeName="width" from="0" to="330" dur="1.1s" fill="freeze"/>
+      </rect>
+      <text x="542" y="68" class="mono" font-size="12.5" font-weight="700" fill="#7dd3fc">₹2,000</text>
+
+      <!-- Row 2: Music Concert 1500 (75% = 247.5px) -->
+      <text x="22" y="106" class="ui" font-size="13" fill="#e2e8f0" font-weight="600">#2  Music Concert</text>
+      <rect x="200" y="91" width="330" height="20" rx="6" fill="#1e293b"/>
+      <rect x="200" y="91" width="248" height="20" rx="6" fill="url(#bar2)" class="shimmer">
+        <animate attributeName="width" from="0" to="248" dur="1.2s" begin="0.12s" fill="freeze"/>
+      </rect>
+      <text x="542" y="106" class="mono" font-size="12.5" font-weight="700" fill="#c4b5fd">₹1,500</text>
+
+      <!-- Row 3: Business Seminar 1000 (50% = 165px) -->
+      <text x="22" y="144" class="ui" font-size="13" fill="#e2e8f0" font-weight="600">#3  Business Seminar</text>
+      <rect x="200" y="129" width="330" height="20" rx="6" fill="#1e293b"/>
+      <rect x="200" y="129" width="165" height="20" rx="6" fill="url(#bar3)" class="shimmer">
+        <animate attributeName="width" from="0" to="165" dur="1.2s" begin="0.24s" fill="freeze"/>
+      </rect>
+      <text x="542" y="144" class="mono" font-size="12.5" font-weight="700" fill="#6ee7b7">₹1,000</text>
+
+      <!-- Row 4: Wedding Expo 800 (40% = 132px) -->
+      <text x="22" y="182" class="ui" font-size="13" fill="#e2e8f0" font-weight="600">#4  Wedding Expo</text>
+      <rect x="200" y="167" width="330" height="20" rx="6" fill="#1e293b"/>
+      <rect x="200" y="167" width="132" height="20" rx="6" fill="url(#bar4)" class="shimmer">
+        <animate attributeName="width" from="0" to="132" dur="1.2s" begin="0.36s" fill="freeze"/>
+      </rect>
+      <text x="542" y="182" class="mono" font-size="12.5" font-weight="700" fill="#f9a8d4">₹800</text>
+
+      <!-- Row 5: Sports Championship 750 (37.5% = 124px) -->
+      <text x="22" y="220" class="ui" font-size="13" fill="#e2e8f0" font-weight="600">#5  Sports Champ.</text>
+      <rect x="200" y="205" width="330" height="20" rx="6" fill="#1e293b"/>
+      <rect x="200" y="205" width="124" height="20" rx="6" fill="url(#bar5)" class="shimmer">
+        <animate attributeName="width" from="0" to="124" dur="1.2s" begin="0.48s" fill="freeze"/>
+      </rect>
+      <text x="542" y="220" class="mono" font-size="12.5" font-weight="700" fill="#fcd34d">₹750</text>
+    </g>
+
+    <!-- Right Panel: Cumulative Sales Over Time (Window Function) -->
+    <g transform="translate(673, 158)">
+      <rect x="0" y="0" width="499" height="244" rx="14" fill="#0d1527" stroke="#1e293b" stroke-width="1.2"/>
+      <text x="22" y="30" class="ui" font-size="15.5" font-weight="700" fill="#f8fafc">📈 Cumulative Revenue Curve</text>
+      <text x="358" y="29" class="mono" font-size="10.5" fill="#64748b">SUM() OVER()</text>
+
+      <!-- Horizontal grid lines -->
+      <g stroke="#1e293b" stroke-width="1" stroke-dasharray="3 4">
+        <line x1="48" y1="60" x2="466" y2="60"/>
+        <line x1="48" y1="100" x2="466" y2="100"/>
+        <line x1="48" y1="140" x2="466" y2="140"/>
+        <line x1="48" y1="180" x2="466" y2="180"/>
+        <line x1="48" y1="204" x2="466" y2="204"/>
+      </g>
+
+      <!-- Y Axis Labels -->
+      <g class="mono" font-size="9.5" fill="#64748b" text-anchor="end">
+        <text x="42" y="63">7k</text>
+        <text x="42" y="103">5k</text>
+        <text x="42" y="143">3k</text>
+        <text x="42" y="183">1k</text>
+      </g>
+
+      <!-- Coordinates mapped from Dec 1..9:
+           y = 204 - (val / 7000) * 144
+           1: 1500 -> y=173  (x=66)
+           2: 3500 -> y=132  (x=144)
+           3: 4300 -> y=116  (x=222)
+           4: 5300 -> y=95   (x=300)
+           5: 6050 -> y=80   (x=378)
+           6: 6650 -> y=67   (x=456)
+      -->
+      <polygon points="66,204 66,173 144,132 222,116 300,95 378,80 456,67 456,204" fill="url(#areaGrad)"/>
+
+      <path d="M 66 173 L 144 132 L 222 116 L 300 95 L 378 80 L 456 67"
+            fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="drawLine"/>
+
+      <!-- Animated runner bead along cumulative curve -->
+      <circle r="5" fill="#fef08a">
+        <animateMotion dur="3.6s" repeatCount="indefinite" path="M 66 173 L 144 132 L 222 116 L 300 95 L 378 80 L 456 67"/>
+      </circle>
+
+      <!-- Data Points -->
+      <g fill="#0f172a" stroke="#34d399" stroke-width="2.5">
+        <circle cx="66" cy="173" r="4.5"/>
+        <circle cx="144" cy="132" r="4.5"/>
+        <circle cx="222" cy="116" r="4.5"/>
+        <circle cx="300" cy="95" r="4.5"/>
+        <circle cx="378" cy="80" r="4.5"/>
+        <circle cx="456" cy="67" r="5" fill="#34d399" class="pulse"/>
+      </g>
+
+      <!-- Value callout -->
+      <rect x="404" y="42" width="66" height="19" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="0.9"/>
+      <text x="437" y="55" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#a7f3d0">₹6,650</text>
+
+      <!-- X Axis Date Labels -->
+      <g class="mono" font-size="9.5" fill="#94a3b8" text-anchor="middle">
+        <text x="66" y="222">Dec 1</text>
+        <text x="144" y="222">Dec 2</text>
+        <text x="222" y="222">Dec 4</text>
+        <text x="300" y="222">Dec 6</text>
+        <text x="378" y="222">Dec 8</text>
+        <text x="456" y="222">Dec 9</text>
+      </g>
+    </g>
+
+    <!-- Border -->
+    <rect x="1" y="1" width="1198" height="428" rx="17" fill="none" stroke="#334155" stroke-opacity="0.7" stroke-width="1.5"/>
+  </g>
+</svg>
